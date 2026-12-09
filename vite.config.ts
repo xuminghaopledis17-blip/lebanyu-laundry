@@ -1,6 +1,10 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
+const env =
+  (globalThis as { process?: { env?: Record<string, string | undefined> } })
+    .process?.env ?? {};
+
 export default defineConfig({
   plugins: [react()],
   clearScreen: false,
@@ -11,8 +15,8 @@ export default defineConfig({
   },
   envPrefix: ['VITE_', 'TAURI_ENV_'],
   build: {
-    target: process.env.TAURI_ENV_PLATFORM === 'windows' ? 'chrome105' : 'modules',
-    minify: !process.env.TAURI_ENV_DEBUG ? 'esbuild' : false,
-    sourcemap: !!process.env.TAURI_ENV_DEBUG,
+    target: env.TAURI_ENV_PLATFORM === 'windows' ? 'chrome105' : 'modules',
+    minify: !env.TAURI_ENV_DEBUG ? 'esbuild' : false,
+    sourcemap: !!env.TAURI_ENV_DEBUG,
   },
 });
